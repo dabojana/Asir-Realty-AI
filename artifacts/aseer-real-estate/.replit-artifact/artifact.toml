@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "عقارات عسير"
+version = "1.0.0"
+id = "artifacts/aseer-real-estate"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24435
+
+[services.development]
+run = "pnpm --filter @workspace/aseer-real-estate run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/aseer-real-estate", "run", "build" ]
+publicDir = "artifacts/aseer-real-estate/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24435"
+BASE_PATH = "/"

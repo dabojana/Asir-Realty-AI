@@ -1,0 +1,21 @@
+packages:
+  "framer-motion": "For fluid UI animations, page transitions, and tech-aesthetic interactions"
+  "recharts": "For displaying AI market analysis trends and property value charts"
+  "@hookform/resolvers": "For Zod form validation with react-hook-form"
+  "react-hook-form": "For robust authentication and property filtering forms"
+  "zod": "For typed form schema validation"
+  "clsx": "Utility for constructing className strings"
+  "tailwind-merge": "Utility to merge tailwind classes safely"
+  "embla-carousel-react": "For smooth property image galleries"
+
+images:
+  - path: "artifacts/aseer-real-estate/public/images/hero-bg.png"
+    description: "Futuristic dark mode architectural wireframe of a modern smart city or real estate grid in deep greens and blacks, subtle glowing neon lines, high tech abstract aesthetic"
+    aspect_ratio: "16:9"
+  - path: "artifacts/aseer-real-estate/public/images/logo.png"
+    description: "Minimalist futuristic geometric logo for a real estate tech company, combining a house outline with a microchip circuit in glowing Saudi emerald green on a transparent background"
+    aspect_ratio: "1:1"
+
+notes:
+  - App operates entirely in RTL (Arabic) layout.
+  - Using generated API hooks from @workspace/api-client-react.
