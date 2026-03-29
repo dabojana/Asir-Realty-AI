@@ -1,5 +1,5 @@
 import { useParams } from "wouter";
-import { MapPin, Bed, Bath, Square, Calendar, Heart, Share2, Phone, BrainCircuit, CheckCircle2, AlertTriangle, ChevronRight } from "lucide-react";
+import { MapPin, Bed, Bath, Square, Calendar, Heart, Share2, Phone, BrainCircuit, CheckCircle2, AlertTriangle, ChevronRight, Building2 } from "lucide-react";
 import { useGetProperty, useAnalyzeProperty, useToggleFavorite } from "@workspace/api-client-react";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { GlowButton } from "@/components/ui/GlowButton";

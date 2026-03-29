@@ -1,8 +1,13 @@
-import { HTMLAttributes, forwardRef } from "react";
 import { cn } from "@/lib/utils";
+import React, { forwardRef } from "react";
 
-export const GlassCard = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
-  ({ className, children, ...props }, ref) => {
+interface GlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
+  children: React.ReactNode;
+  className?: string;
+}
+
+export const GlassCard = forwardRef<HTMLDivElement, GlassCardProps>(
+  ({ children, className, ...props }, ref) => {
     return (
       <div
         ref={ref}
