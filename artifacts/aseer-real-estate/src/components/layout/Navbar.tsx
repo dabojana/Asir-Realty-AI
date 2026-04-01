@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Home, Building2, BrainCircuit, User, LogOut, LayoutDashboard, PhoneCall, PlusCircle, Menu, X } from "lucide-react";
+import { Home, Building2, BrainCircuit, User, LogOut, LayoutDashboard, PhoneCall, PlusCircle, Menu, X, Map } from "lucide-react";
 import { GlowButton } from "@/components/ui/GlowButton";
 import { useAuthState } from "@/hooks/use-auth-state";
 import { cn } from "@/lib/utils";
@@ -13,7 +13,8 @@ export function Navbar() {
   const navLinks = [
     { href: "/", label: "الرئيسية", icon: Home },
     { href: "/properties", label: "العقارات", icon: Building2 },
-    { href: "/market", label: "تحليل الذكاء الاصطناعي", icon: BrainCircuit },
+    { href: "/map", label: "الخريطة الحرارية", icon: Map },
+    { href: "/market", label: "تحليل AI", icon: BrainCircuit },
   ];
 
   return (

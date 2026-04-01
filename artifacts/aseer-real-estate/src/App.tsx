@@ -1,4 +1,4 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -12,13 +12,19 @@ import Home from "@/pages/Home";
 import Properties from "@/pages/Properties";
 import PropertyDetail from "@/pages/PropertyDetail";
 import AiMarket from "@/pages/AiMarket";
+import MapView from "@/pages/MapView";
 import Auth from "@/pages/Auth";
 import Dashboard from "@/pages/Dashboard";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
 
+const NO_FOOTER_ROUTES = ["/map"];
+
 function Router() {
+  const [location] = useLocation();
+  const showFooter = !NO_FOOTER_ROUTES.some(r => location.startsWith(r));
+
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
@@ -28,12 +34,13 @@ function Router() {
           <Route path="/properties" component={Properties} />
           <Route path="/properties/:id" component={PropertyDetail} />
           <Route path="/market" component={AiMarket} />
+          <Route path="/map" component={MapView} />
           <Route path="/auth" component={Auth} />
           <Route path="/dashboard" component={Dashboard} />
           <Route component={NotFound} />
         </Switch>
       </main>
-      <Footer />
+      {showFooter && <Footer />}
     </div>
   );
 }
