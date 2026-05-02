@@ -1,16 +1,24 @@
 import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
-import { Search, BrainCircuit, ShieldCheck, TrendingUp, Home as HomeIcon, MapPin, DollarSign, Building2, Star, CheckCircle, Users, ArrowLeft, Sparkles } from "lucide-react";
+import {
+  Search, BrainCircuit, ShieldCheck, TrendingUp, Home as HomeIcon,
+  MapPin, DollarSign, Building2, Star, CheckCircle, ArrowLeft,
+  Sparkles, ArrowUpRight, Award, Zap
+} from "lucide-react";
 import { GlowButton } from "@/components/ui/GlowButton";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { useListProperties } from "@workspace/api-client-react";
 import { PropertyCard } from "@/components/PropertyCard";
 import { useState } from "react";
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  show: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.1 } }),
+};
+
 export default function Home() {
   const [, setLocation] = useLocation();
   const [searchForm, setSearchForm] = useState({ city: "", type: "", status: "", maxPrice: "" });
-  
   const { data, isLoading } = useListProperties({ limit: 6 });
 
   const handleSearch = (e: React.FormEvent) => {
@@ -24,10 +32,10 @@ export default function Home() {
   };
 
   const stats = [
-    { label: "عقار مسجل", value: "١٢٠٠+", icon: Building2, color: "text-emerald-600 bg-emerald-50" },
-    { label: "مدينة مغطاة", value: "٦", icon: MapPin, color: "text-blue-600 bg-blue-50" },
-    { label: "صفقة مكتملة", value: "٨٠٠+", icon: CheckCircle, color: "text-purple-600 bg-purple-50" },
-    { label: "دقة الذكاء الاصطناعي", value: "٩٨٪", icon: BrainCircuit, color: "text-orange-600 bg-orange-50" },
+    { label: "عقار مسجل", value: "١٢٠٠+", icon: Building2, color: "text-emerald-600", bg: "bg-emerald-50 border-emerald-100" },
+    { label: "مدينة مغطاة", value: "٦", icon: MapPin, color: "text-blue-600", bg: "bg-blue-50 border-blue-100" },
+    { label: "صفقة مكتملة", value: "٨٠٠+", icon: CheckCircle, color: "text-purple-600", bg: "bg-purple-50 border-purple-100" },
+    { label: "دقة الذكاء الاصطناعي", value: "٩٨٪", icon: BrainCircuit, color: "text-amber-600", bg: "bg-amber-50 border-amber-100" },
   ];
 
   const features = [
@@ -35,183 +43,160 @@ export default function Home() {
       icon: BrainCircuit,
       title: "تحليل ذكاء اصطناعي",
       description: "تقييم فوري لأسعار العقارات وتوقعات النمو المستقبلي بناءً على بيانات السوق الحقيقية في عسير.",
-      color: "bg-emerald-500",
-      tag: "مميزة"
+      gradient: "from-emerald-500 to-emerald-600",
+      tag: "مميزة",
+      tagColor: "bg-emerald-500",
     },
     {
       icon: ShieldCheck,
       title: "عقارات موثوقة",
       description: "جميع العقارات يتم التحقق منها ومن صكوكها قبل النشر لضمان أعلى مستويات الأمان.",
-      color: "bg-blue-500",
-      tag: null
+      gradient: "from-blue-500 to-blue-600",
+      tag: null,
+      tagColor: "",
     },
     {
       icon: TrendingUp,
       title: "تقارير السوق",
       description: "تحليل دوري لاتجاهات الأسعار في مدن وأحياء عسير لاتخاذ قرارات استثمارية صائبة.",
-      color: "bg-purple-500",
-      tag: null
+      gradient: "from-purple-500 to-purple-600",
+      tag: null,
+      tagColor: "",
     },
   ];
 
-  return (
-    <div className="pb-20">
-      {/* Hero */}
-      <section className="relative min-h-[85vh] flex items-center pt-20 overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-green-50">
-        {/* Decorative elements */}
-        <div className="absolute top-0 end-0 w-[600px] h-[600px] bg-emerald-100/60 rounded-full -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-        <div className="absolute bottom-0 start-0 w-[400px] h-[400px] bg-green-100/40 rounded-full translate-y-1/2 -translate-x-1/4 pointer-events-none" />
-        
-        {/* Grid pattern */}
-        <div className="absolute inset-0 opacity-[0.03]" style={{backgroundImage: "linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)", backgroundSize: "40px 40px"}} />
+  const quickTags = [
+    { label: "فيلا في أبها", city: "أبها", type: "فيلا" },
+    { label: "شقة خميس مشيط", city: "خميس مشيط", type: "شقة" },
+    { label: "أرض للاستثمار", type: "أرض" },
+    { label: "إيجار في النماص", city: "النماص", status: "للإيجار" },
+  ];
 
-        <div className="container mx-auto px-4 relative z-10">
+  return (
+    <div className="pb-16">
+      {/* ─── Hero ─────────────────────────────────────────────── */}
+      <section className="relative min-h-[88vh] flex items-center pt-[68px] overflow-hidden">
+        {/* Background */}
+        <div className="absolute inset-0 hero-gradient" />
+        <div className="absolute inset-0 section-pattern opacity-60" />
+        
+        {/* Blobs */}
+        <div className="absolute top-0 end-0 w-[700px] h-[700px] bg-gradient-to-bl from-primary/10 to-transparent rounded-full -translate-y-1/3 translate-x-1/3 pointer-events-none" />
+        <div className="absolute bottom-0 start-0 w-[500px] h-[500px] bg-gradient-to-tr from-blue-100/50 to-transparent rounded-full translate-y-1/3 -translate-x-1/4 pointer-events-none" />
+
+        <div className="container mx-auto px-4 relative z-10 py-16">
           <div className="max-w-4xl mx-auto text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-sm mb-8">
-                <Sparkles className="w-4 h-4" />
+            <motion.div variants={fadeUp} custom={0} initial="hidden" animate="show">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-sm mb-8 shadow-sm">
+                <Sparkles className="w-4 h-4 fill-primary/50" />
                 منصة عقارات عسير الأولى بتقنية الذكاء الاصطناعي
               </div>
-              
-              <h1 className="text-5xl md:text-7xl font-display font-black mb-6 leading-tight text-foreground">
-                اكتشف عقارك المثالي{" "}
-                <span className="text-primary">
-                  بذكاء اصطناعي
-                </span>
-              </h1>
-              
-              <p className="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto leading-relaxed">
-                أبها، خميس مشيط، بيشة، والنماص - اعثر على أفضل العقارات مع تحليل ذكي فوري للأسعار والاستثمار.
-              </p>
             </motion.div>
 
-            {/* Advanced Search Bar */}
-            <motion.form 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+            <motion.h1
+              variants={fadeUp} custom={1} initial="hidden" animate="show"
+              className="text-5xl md:text-7xl font-display font-black mb-5 leading-tight text-foreground"
+            >
+              اكتشف عقارك المثالي
+              <br />
+              <span className="gradient-text">بذكاء اصطناعي</span>
+            </motion.h1>
+
+            <motion.p
+              variants={fadeUp} custom={2} initial="hidden" animate="show"
+              className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed"
+            >
+              أبها، خميس مشيط، بيشة، والنماص — اعثر على أفضل العقارات مع تحليل ذكي فوري للأسعار والاستثمار.
+            </motion.p>
+
+            {/* Search form */}
+            <motion.form
+              variants={fadeUp} custom={3} initial="hidden" animate="show"
               onSubmit={handleSearch}
-              className="bg-white rounded-2xl shadow-2xl shadow-primary/10 border border-primary/15 p-4 max-w-4xl mx-auto"
+              className="bg-white rounded-2xl shadow-2xl shadow-black/10 border border-border p-5 max-w-4xl mx-auto"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
-                <div className="relative">
-                  <label className="block text-xs font-bold text-muted-foreground mb-1.5 text-start">المدينة</label>
-                  <div className="relative">
-                    <MapPin className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
-                    <select
-                      value={searchForm.city}
-                      onChange={(e) => setSearchForm(p => ({...p, city: e.target.value}))}
-                      className="w-full bg-muted/50 border border-border rounded-xl py-2.5 ps-9 pe-3 text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 appearance-none cursor-pointer"
-                    >
-                      <option value="">كل المدن</option>
-                      <option value="أبها">أبها</option>
-                      <option value="خميس مشيط">خميس مشيط</option>
-                      <option value="بيشة">بيشة</option>
-                      <option value="النماص">النماص</option>
-                      <option value="محايل عسير">محايل عسير</option>
-                      <option value="سراة عبيدة">سراة عبيدة</option>
-                    </select>
+                {[
+                  {
+                    key: "city", label: "المدينة", icon: MapPin,
+                    options: [["", "كل المدن"], ["أبها", "أبها"], ["خميس مشيط", "خميس مشيط"], ["بيشة", "بيشة"], ["النماص", "النماص"], ["محايل عسير", "محايل عسير"], ["سراة عبيدة", "سراة عبيدة"]],
+                  },
+                  {
+                    key: "type", label: "نوع العقار", icon: Building2,
+                    options: [["", "كل الأنواع"], ["فيلا", "فيلا"], ["شقة", "شقة"], ["أرض", "أرض"], ["محل تجاري", "محل تجاري"], ["مزرعة", "مزرعة"]],
+                  },
+                  {
+                    key: "status", label: "الحالة", icon: HomeIcon,
+                    options: [["", "بيع وإيجار"], ["للبيع", "للبيع فقط"], ["للإيجار", "للإيجار فقط"]],
+                  },
+                  {
+                    key: "maxPrice", label: "الميزانية القصوى", icon: DollarSign,
+                    options: [["", "بلا حد"], ["500000", "٥٠٠,٠٠٠ ر.س"], ["1000000", "١,٠٠٠,٠٠٠ ر.س"], ["2000000", "٢,٠٠٠,٠٠٠ ر.س"], ["5000000", "٥,٠٠٠,٠٠٠ ر.س"]],
+                  },
+                ].map(({ key, label, icon: Icon, options }) => (
+                  <div key={key}>
+                    <label className="block text-xs font-bold text-muted-foreground mb-1.5 text-start">{label}</label>
+                    <div className="relative">
+                      <Icon className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-primary pointer-events-none" />
+                      <select
+                        value={searchForm[key as keyof typeof searchForm]}
+                        onChange={(e) => setSearchForm(p => ({ ...p, [key]: e.target.value }))}
+                        className="w-full bg-muted/40 border border-border rounded-xl py-2.5 ps-9 pe-3 text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 appearance-none cursor-pointer text-foreground"
+                      >
+                        {options.map(([val, opt]) => <option key={val} value={val}>{opt}</option>)}
+                      </select>
+                    </div>
                   </div>
-                </div>
-                
-                <div>
-                  <label className="block text-xs font-bold text-muted-foreground mb-1.5 text-start">نوع العقار</label>
-                  <div className="relative">
-                    <Building2 className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
-                    <select
-                      value={searchForm.type}
-                      onChange={(e) => setSearchForm(p => ({...p, type: e.target.value}))}
-                      className="w-full bg-muted/50 border border-border rounded-xl py-2.5 ps-9 pe-3 text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 appearance-none cursor-pointer"
-                    >
-                      <option value="">كل الأنواع</option>
-                      <option value="فيلا">فيلا</option>
-                      <option value="شقة">شقة</option>
-                      <option value="أرض">أرض</option>
-                      <option value="محل تجاري">محل تجاري</option>
-                      <option value="مزرعة">مزرعة</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-muted-foreground mb-1.5 text-start">الحالة</label>
-                  <div className="relative">
-                    <HomeIcon className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
-                    <select
-                      value={searchForm.status}
-                      onChange={(e) => setSearchForm(p => ({...p, status: e.target.value}))}
-                      className="w-full bg-muted/50 border border-border rounded-xl py-2.5 ps-9 pe-3 text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 appearance-none cursor-pointer"
-                    >
-                      <option value="">بيع وإيجار</option>
-                      <option value="للبيع">للبيع فقط</option>
-                      <option value="للإيجار">للإيجار فقط</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-muted-foreground mb-1.5 text-start">الميزانية القصوى</label>
-                  <div className="relative">
-                    <DollarSign className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
-                    <select
-                      value={searchForm.maxPrice}
-                      onChange={(e) => setSearchForm(p => ({...p, maxPrice: e.target.value}))}
-                      className="w-full bg-muted/50 border border-border rounded-xl py-2.5 ps-9 pe-3 text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 appearance-none cursor-pointer"
-                    >
-                      <option value="">بلا حد</option>
-                      <option value="500000">٥٠٠,٠٠٠ ر.س</option>
-                      <option value="1000000">١,٠٠٠,٠٠٠ ر.س</option>
-                      <option value="2000000">٢,٠٠٠,٠٠٠ ر.س</option>
-                      <option value="5000000">٥,٠٠٠,٠٠٠ ر.س</option>
-                    </select>
-                  </div>
-                </div>
+                ))}
               </div>
-              
-              <GlowButton type="submit" className="w-full h-12 text-base rounded-xl gap-2">
+
+              <GlowButton type="submit" className="w-full h-12 text-base rounded-xl gap-2 shadow-lg shadow-primary/20">
                 <Search className="w-5 h-5" />
                 ابحث الآن عن عقارك المثالي
               </GlowButton>
             </motion.form>
 
             {/* Quick tags */}
-            <div className="flex flex-wrap gap-2 justify-center mt-5">
-              {["فيلا في أبها", "شقة خميس مشيط", "أرض للاستثمار", "إيجار في النماص"].map(tag => (
+            <motion.div
+              variants={fadeUp} custom={4} initial="hidden" animate="show"
+              className="flex flex-wrap gap-2 justify-center mt-5"
+            >
+              {quickTags.map((tag) => (
                 <button
-                  key={tag}
-                  onClick={() => setLocation(`/properties?city=${tag.split(" ").slice(-1)[0]}`)}
-                  className="px-3 py-1.5 rounded-full text-sm text-muted-foreground hover:text-primary bg-white/80 border border-border hover:border-primary/30 transition-all"
+                  key={tag.label}
+                  onClick={() => {
+                    const p = new URLSearchParams();
+                    if (tag.city) p.set("city", tag.city);
+                    if (tag.type) p.set("type", tag.type);
+                    if (tag.status) p.set("status", tag.status);
+                    setLocation(`/properties?${p}`);
+                  }}
+                  className="px-3.5 py-1.5 rounded-full text-sm text-muted-foreground hover:text-primary bg-white border border-border hover:border-primary/40 hover:bg-primary/5 transition-all shadow-sm"
                 >
-                  {tag}
+                  {tag.label}
                 </button>
               ))}
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="py-12 bg-white border-b border-border">
+      {/* ─── Stats ─────────────────────────────────────────────── */}
+      <section className="py-10 bg-white border-y border-border">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
             {stats.map((stat, i) => {
               const Icon = stat.icon;
               return (
                 <motion.div
                   key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
+                  variants={fadeUp} custom={i} initial="hidden" whileInView="show" viewport={{ once: true }}
                   className="text-center"
                 >
-                  <div className={`w-12 h-12 rounded-2xl ${stat.color} flex items-center justify-center mx-auto mb-3`}>
-                    <Icon className="w-6 h-6" />
+                  <div className={`w-12 h-12 rounded-2xl ${stat.bg} border flex items-center justify-center mx-auto mb-3 shadow-sm`}>
+                    <Icon className={`w-6 h-6 ${stat.color}`} />
                   </div>
-                  <div className="text-3xl font-black font-display text-foreground mb-1">{stat.value}</div>
+                  <div className="text-3xl font-black font-display text-foreground mb-0.5">{stat.value}</div>
                   <div className="text-sm text-muted-foreground">{stat.label}</div>
                 </motion.div>
               );
@@ -220,35 +205,47 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Features */}
-      <section className="py-20 bg-gradient-to-b from-white to-emerald-50/30">
+      {/* ─── Features ─────────────────────────────────────────── */}
+      <section className="py-20 bg-gradient-to-b from-white to-gray-50/80">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
+          <motion.div
+            variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}
+            className="text-center mb-14"
+          >
+            <p className="text-primary text-sm font-bold mb-3 flex items-center justify-center gap-2">
+              <Zap className="w-4 h-4" />
+              ما يميزنا
+            </p>
             <h2 className="text-3xl md:text-4xl font-display font-bold mb-4 text-foreground">
               لماذا <span className="text-primary">عقارات عسير؟</span>
             </h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">نجمع بين خبرة السوق المحلي وأحدث تقنيات الذكاء الاصطناعي لتجربة عقارية لا مثيل لها.</p>
-          </div>
-          
+            <p className="text-muted-foreground max-w-xl mx-auto leading-relaxed">
+              نجمع بين خبرة السوق المحلي وأحدث تقنيات الذكاء الاصطناعي لتجربة عقارية لا مثيل لها.
+            </p>
+          </motion.div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {features.map((feature, i) => {
               const Icon = feature.icon;
               return (
                 <motion.div
                   key={feature.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
+                  variants={fadeUp} custom={i} initial="hidden" whileInView="show" viewport={{ once: true }}
                 >
-                  <GlassCard className="relative overflow-hidden border-border hover:border-primary/30 hover:shadow-lg hover:shadow-primary/8 transition-all duration-300 group cursor-pointer h-full">
+                  <GlassCard className="relative overflow-hidden border-border hover:border-primary/25 hover:shadow-lg hover:shadow-primary/8 transition-all duration-300 group cursor-pointer h-full card-lift">
                     {feature.tag && (
-                      <span className="absolute top-4 end-4 px-2 py-0.5 bg-primary text-white text-xs font-bold rounded-full">{feature.tag}</span>
+                      <span className={`absolute top-4 end-4 px-2.5 py-0.5 ${feature.tagColor} text-white text-xs font-bold rounded-full`}>
+                        {feature.tag}
+                      </span>
                     )}
-                    <div className={`w-12 h-12 ${feature.color} rounded-2xl flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
-                      <Icon className="w-6 h-6 text-white" />
+                    <div className={`w-14 h-14 bg-gradient-to-br ${feature.gradient} rounded-2xl flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                      <Icon className="w-7 h-7 text-white" />
                     </div>
-                    <h3 className="text-xl font-bold font-display mb-3 text-foreground">{feature.title}</h3>
-                    <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
+                    <h3 className="text-xl font-bold font-display mb-3 text-foreground group-hover:text-primary transition-colors">{feature.title}</h3>
+                    <p className="text-muted-foreground leading-relaxed text-[15px]">{feature.description}</p>
+                    <div className="mt-5 flex items-center gap-1.5 text-primary text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+                      اكتشف المزيد <ArrowLeft className="w-4 h-4" />
+                    </div>
                   </GlassCard>
                 </motion.div>
               );
@@ -257,11 +254,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Properties */}
+      {/* ─── Featured Properties ──────────────────────────────── */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-end mb-10">
-            <div>
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
               <div className="text-primary text-sm font-bold mb-2 flex items-center gap-2">
                 <Star className="w-4 h-4 fill-primary" />
                 عقارات مختارة بعناية
@@ -269,7 +266,7 @@ export default function Home() {
               <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">
                 أبرز عقارات <span className="text-primary">عسير</span>
               </h2>
-            </div>
+            </motion.div>
             <Link href="/properties">
               <GlowButton variant="outline" size="sm" className="hidden sm:flex gap-2">
                 تصفح الكل
@@ -280,8 +277,8 @@ export default function Home() {
 
           {isLoading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[1, 2, 3, 4, 5, 6].map(i => (
-                <div key={i} className="h-[380px] rounded-2xl bg-muted animate-pulse" />
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div key={i} className="h-[380px] rounded-2xl skeleton-shimmer" />
               ))}
             </div>
           ) : (
@@ -291,7 +288,7 @@ export default function Home() {
               ))}
             </div>
           )}
-          
+
           <div className="mt-8 text-center sm:hidden">
             <Link href="/properties">
               <GlowButton variant="outline" className="w-full">عرض جميع العقارات</GlowButton>
@@ -299,95 +296,101 @@ export default function Home() {
           </div>
         </div>
       </section>
-      
-      {/* AI CTA */}
-      <section className="py-20">
+
+      {/* ─── AI CTA ───────────────────────────────────────────── */}
+      <section className="py-16">
         <div className="container mx-auto px-4">
-          <div className="bg-gradient-to-br from-primary to-emerald-700 rounded-3xl p-8 md:p-14 text-white relative overflow-hidden">
-            <div className="absolute inset-0 opacity-10" style={{backgroundImage: "linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px)", backgroundSize: "30px 30px"}} />
-            <div className="absolute -top-20 -end-20 w-72 h-72 bg-white/10 rounded-full" />
-            <div className="absolute -bottom-10 -start-10 w-48 h-48 bg-white/10 rounded-full" />
-            
+          <motion.div
+            variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}
+            className="bg-gradient-to-br from-primary via-emerald-700 to-emerald-800 rounded-3xl p-8 md:p-14 text-white relative overflow-hidden"
+          >
+            {/* Pattern */}
+            <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.6) 1px, transparent 0)", backgroundSize: "24px 24px" }} />
+            <div className="absolute -top-24 -end-24 w-80 h-80 bg-white/10 rounded-full blur-2xl" />
+            <div className="absolute -bottom-12 -start-12 w-64 h-64 bg-white/10 rounded-full blur-2xl" />
+
             <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/20 text-white text-sm font-bold mb-6 backdrop-blur-sm">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/20 text-white text-sm font-bold mb-6 backdrop-blur-sm border border-white/20">
                   <BrainCircuit className="w-4 h-4" />
                   تقنية الذكاء الاصطناعي
                 </div>
-                <h2 className="text-3xl md:text-5xl font-display font-bold mb-6">
+                <h2 className="text-3xl md:text-5xl font-display font-bold mb-5 leading-tight">
                   استثمر بذكاء مع محلل السوق AI
                 </h2>
                 <p className="text-white/80 text-lg mb-8 leading-relaxed">
                   يحلل نظامنا آلاف البيانات ويخبرك بالسعر العادل للعقار، وتوقعات النمو، ومؤشر الاستثمار في ثوانٍ.
                 </p>
-                <div className="flex flex-wrap gap-3 mb-8">
-                  {["تقييم فوري للسعر", "مؤشر الاستثمار", "توقعات النمو", "تحليل الحي"].map(f => (
-                    <div key={f} className="flex items-center gap-1.5 text-sm text-white/90">
-                      <CheckCircle className="w-4 h-4 text-white" />
+                <div className="grid grid-cols-2 gap-3 mb-8">
+                  {["تقييم فوري للسعر", "مؤشر الاستثمار", "توقعات النمو", "تحليل الحي"].map((f) => (
+                    <div key={f} className="flex items-center gap-2 text-sm text-white/90">
+                      <CheckCircle className="w-4 h-4 text-green-300 flex-shrink-0" />
                       {f}
                     </div>
                   ))}
                 </div>
                 <Link href="/market">
-                  <GlowButton className="bg-white text-primary hover:bg-white/90 text-base px-8 gap-2">
+                  <GlowButton className="bg-white text-primary hover:bg-white/95 text-base px-8 gap-2 shadow-xl">
                     <BrainCircuit className="w-5 h-5" />
                     جرب التحليل مجاناً
                   </GlowButton>
                 </Link>
               </div>
-              
-              <div className="relative">
-                <div className="bg-white/15 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
-                  <div className="text-xs text-white/70 font-bold mb-4 flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                    نتيجة التحليل - فيلا في أبها
-                  </div>
-                  <div className="space-y-3">
-                    <div className="flex justify-between items-center text-sm">
-                      <span className="text-white/80">تقدير السعر</span>
-                      <span className="font-black text-white">١,٨٥٠,٠٠٠ ر.س</span>
+
+              {/* Mock AI report card */}
+              <div className="bg-white/12 backdrop-blur-md rounded-2xl p-6 border border-white/20 shadow-2xl">
+                <div className="text-xs text-white/60 font-bold mb-4 flex items-center gap-2">
+                  <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                  نتيجة التحليل — فيلا في أبها
+                </div>
+                <div className="space-y-4">
+                  {[
+                    { label: "تقدير السعر", value: "١,٨٥٠,٠٠٠ ر.س", valueClass: "text-white font-black" },
+                    { label: "توقع النمو السنوي", value: "↑ ٨.٥٪", valueClass: "text-green-300 font-bold" },
+                    { label: "التوصية", value: "استثمار ممتاز ✓", valueClass: "text-green-300 font-bold" },
+                  ].map(({ label, value, valueClass }) => (
+                    <div key={label} className="flex justify-between items-center text-sm border-b border-white/10 pb-3 last:border-0 last:pb-0">
+                      <span className="text-white/70">{label}</span>
+                      <span className={valueClass}>{value}</span>
                     </div>
-                    <div className="flex justify-between items-center text-sm">
-                      <span className="text-white/80">مؤشر الاستثمار</span>
-                      <div className="flex items-center gap-2">
-                        <div className="h-2 w-24 bg-white/20 rounded-full overflow-hidden">
-                          <div className="h-full w-[88%] bg-green-400 rounded-full" />
-                        </div>
-                        <span className="font-bold text-white">٨.٨/١٠</span>
-                      </div>
+                  ))}
+                  <div className="pt-1">
+                    <div className="flex justify-between text-xs text-white/60 mb-1.5">
+                      <span>مؤشر الاستثمار</span>
+                      <span className="font-bold text-white">٨.٨/١٠</span>
                     </div>
-                    <div className="flex justify-between items-center text-sm">
-                      <span className="text-white/80">توقع النمو</span>
-                      <span className="font-bold text-green-300">↑ ٨.٥٪ سنوياً</span>
-                    </div>
-                    <div className="flex justify-between items-center text-sm">
-                      <span className="text-white/80">التوصية</span>
-                      <span className="font-bold text-green-300">استثمار ممتاز ✓</span>
+                    <div className="h-2 bg-white/20 rounded-full overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: "88%" }}
+                        transition={{ duration: 1.2, ease: "easeOut" }}
+                        className="h-full bg-gradient-to-r from-green-400 to-emerald-300 rounded-full"
+                      />
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Partners / Trust section */}
-      <section className="py-12 bg-white border-t border-border">
+      {/* ─── Cities trust bar ────────────────────────────────── */}
+      <section className="py-10 bg-white border-t border-border">
         <div className="container mx-auto px-4 text-center">
-          <p className="text-muted-foreground text-sm mb-6 font-medium">يثق بنا أكثر من ٥,٠٠٠ عميل في منطقة عسير</p>
-          <div className="flex justify-center items-center gap-8 flex-wrap">
-            {["أبها", "خميس مشيط", "بيشة", "النماص", "محايل عسير", "سراة عبيدة"].map(city => (
-              <div key={city} className="flex items-center gap-2 text-muted-foreground">
-                <MapPin className="w-4 h-4 text-primary" />
-                <span className="font-medium">{city}</span>
+          <p className="text-muted-foreground text-sm mb-5 font-medium">يثق بنا أكثر من ٥,٠٠٠ عميل في منطقة عسير</p>
+          <div className="flex justify-center items-center gap-6 flex-wrap">
+            {["أبها", "خميس مشيط", "بيشة", "النماص", "محايل عسير", "سراة عبيدة"].map((city) => (
+              <div key={city} className="flex items-center gap-1.5 text-muted-foreground hover:text-primary transition-colors cursor-default">
+                <MapPin className="w-3.5 h-3.5 text-primary" />
+                <span className="text-sm font-medium">{city}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* WhatsApp Float */}
+      {/* WhatsApp float */}
       <a
         href="https://wa.me/966500000000"
         target="_blank"
@@ -395,7 +398,7 @@ export default function Home() {
         className="fixed bottom-6 start-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full shadow-xl hover:shadow-2xl shadow-green-500/30 flex items-center justify-center transition-all hover:scale-110"
       >
         <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
         </svg>
       </a>
     </div>
