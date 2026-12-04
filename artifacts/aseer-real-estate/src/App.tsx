@@ -15,6 +15,7 @@ import AiMarket from "@/pages/AiMarket";
 import MapView from "@/pages/MapView";
 import Auth from "@/pages/Auth";
 import Dashboard from "@/pages/Dashboard";
+import Tools from "@/pages/Tools";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -24,10 +25,11 @@ const NO_FOOTER_ROUTES = ["/map"];
 function Router() {
   const [location] = useLocation();
   const showFooter = !NO_FOOTER_ROUTES.some(r => location.startsWith(r));
+  const hasCustomHomeShell = location === "/";
 
   return (
     <div className="flex flex-col min-h-screen">
-      <Navbar />
+      {!hasCustomHomeShell && <Navbar />}
       <main className="flex-grow">
         <Switch>
           <Route path="/" component={Home} />
@@ -37,10 +39,11 @@ function Router() {
           <Route path="/map" component={MapView} />
           <Route path="/auth" component={Auth} />
           <Route path="/dashboard" component={Dashboard} />
+          <Route path="/tools" component={Tools} />
           <Route component={NotFound} />
         </Switch>
       </main>
-      {showFooter && <Footer />}
+      {!hasCustomHomeShell && showFooter && <Footer />}
     </div>
   );
 }

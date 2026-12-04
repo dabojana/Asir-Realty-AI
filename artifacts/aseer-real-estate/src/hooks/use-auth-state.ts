@@ -11,6 +11,7 @@ export function useAuthState() {
   const { data: user, isLoading, error } = useGetMe({
     query: {
       retry: false,
+      queryKey: getGetMeQueryKey(),
       staleTime: 1000 * 60 * 5, // 5 minutes
     }
   });
